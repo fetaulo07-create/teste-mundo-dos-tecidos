@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mundo dos Tecidos — Catálogo</title>
+  <style>
+    :root {
+      --red:        #C8171D;
+      --red-dark:   #A01217;
+      --red-light:  #FEF0F0;
+      --cream:      #FAF7F4;
+      --warm:       #F5F0EB;
+      --text:       #1C1C1E;
+      --text-mid:   #5A5A5A;
+      --text-light: #AEAEB2;
+      --border:     #E8E0D8;
+      --gold:       #B8965A;
+      --radius:     16px;
+      --nav-h:      72px;
+      --header-h:   60px;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      position: fixed; top:0; left:0; right:0;
+      height: var(--header-h);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 16px rgba(0,0,0,.07);
+      z-index: 100;
+    }
+
+    .logo { display:flex; align-items:center; text-decoration:none; }
+
+    .logo-img {
+      height: 38px;
+      width: auto;
+      max-width: 210px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-actions { display:flex; align-items:center; gap:2px; }
+
+    .icon-btn {
+      width:40px; height:40px; border-radius:50%;
+      border:none; background:transparent; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition: background .2s;
+      position: relative;
+    }
+    .icon-btn:active { background:var(--cream); }
+
+    .cart-badge {
+      position:absolute; top:6px; right:5px;
+      width:16px; height:16px; border-radius:50%;
+      background:var(--red); color:#fff;
+      font-size:10px; font-weight:700;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* ─── MAIN ─── */
+    .main {
+      margin-top: var(--header-h);
+      margin-bottom: var(--nav-h);
+      min-height: calc(100vh - var(--header-h) - var(--nav-h));
+    }
+
+    /* ─── PROMO STRIP ─── */
+    .promo-strip { background:var(--text); padding:6px 0; overflow:hidden; }
+    .promo-track {
+      display:flex; gap:0;
+      animation: scrollPromo 22s linear infinite;
+      width: max-content;
+    }
+    .promo-item {
+      display:flex; align-items:center; gap:8px;
+      padding: 0 24px;
+      font-size:10.5px; font-weight:500;
+      color:rgba(255,255,255,.65);
+      white-space:nowrap; letter-spacing:.3px;
+    }
+    .promo-dot { width:4px; height:4px; border-radius:50%; background:var(--red); flex-shrink:0; }
+    @keyframes scrollPromo {
+      0%   { transform:translateX(0); }
+      100% { transform:translateX(-50%); }
+    }
+
+    /* ─── HERO (compact collection banner) ─── */
+    .hero {
+      background: linear-gradient(140deg, #C8171D 0%, #9A1015 100%);
+      padding: 16px 20px 18px;
+      color:#fff; position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:'';
+      position:absolute; top:-40px; right:-40px;
+      width:140px; height:140px;
+      border:30px solid rgba(255,255,255,.06);
+      border-radius:50%;
+    }
+    .hero-weave { display:none; }
+    .hero-content { position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; }
+    .hero-left { flex:1; }
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:5px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:20px; padding:3px 10px;
+      font-size:10px; font-weight:600; letter-spacing:.5px;
+      margin-bottom:8px;
+    }
+    .hero-title  { font-size:20px; font-weight:800; line-height:1.15; margin-bottom:4px; }
+    .hero-detail { font-size:11px; opacity:.7; line-height:1.4; }
+    .hero-price-pill {
+      display:flex; flex-direction:column; align-items:center;
+      background:rgba(255,255,255,.95);
+      border-radius:14px; padding:10px 14px;
+      flex-shrink:0; margin-left:16px;
+    }
+    .hero-price-pill .pill-price { font-size:20px; font-weight:800; color:var(--red); line-height:1; }
+    .hero-price-pill .pill-label { font-size:9px; font-weight:600; color:var(--text-mid); text-align:center; margin-top:2px; }
+    .hero::after { display:none; }
+
+    /* ─── FILTER BAR ─── */
+    .filter-section { background:#fff; }
+    .filter-scroll {
+      padding:10px 16px;
+      display:flex; gap:6px;
+      overflow-x:auto; scrollbar-width:none;
+      -webkit-overflow-scrolling:touch;
+    }
+    .filter-scroll::-webkit-scrollbar { display:none; }
+
+    .filter-chip {
+      display:flex; align-items:center; gap:4px;
+      padding:6px 12px; border-radius:20px;
+      border:1px solid var(--border); background:#fff;
+      font-size:12px; font-weight:500; color:var(--text-mid);
+      white-space:nowrap; cursor:pointer;
+      transition:all .2s; flex-shrink:0;
+    }
+    .filter-chip.active { border-color:var(--red); background:var(--red-light); color:var(--red); font-weight:600; }
+
+    .filter-btn {
+      display:flex; align-items:center; gap:5px;
+      padding:6px 12px; border-radius:20px;
+      border:1px solid var(--border); background:#fff;
+      font-size:12px; font-weight:600; color:var(--text);
+      cursor:pointer; flex-shrink:0; transition:all .2s;
+    }
+    .filter-btn.active { border-color:var(--red); background:var(--red); color:#fff; }
+
+    /* ─── CATALOG HEADER ─── */
+    .catalog-header {
+      padding:14px 16px 4px;
+      display:flex; align-items:baseline; justify-content:space-between;
+    }
+    .catalog-title  { font-size:15px; font-weight:800; }
+    .catalog-count  { font-size:11px; color:var(--text-light); }
+    .view-toggle    { display:none; }
+    .view-btn { display:none; }
+
+    /* sort */
+    .sort-row { display:none; }
+
+    /* ─── PRODUCT GRID ─── */
+    .product-grid {
+      padding:4px 14px 24px;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+
+    /* ─── PRODUCT CARD ─── */
+    .product-card {
+      background:#fff; border-radius:14px;
+      overflow:hidden; position:relative;
+      box-shadow:0 1px 8px rgba(0,0,0,.06);
+      transition:transform .2s, box-shadow .2s;
+      animation: fadeUp .4s ease both;
+      display:flex; flex-direction:column;
+    }
+    .product-card:active { transform:scale(.98); }
+
+    .product-card:nth-child(1){animation-delay:.03s}
+    .product-card:nth-child(2){animation-delay:.08s}
+    .product-card:nth-child(3){animation-delay:.13s}
+    .product-card:nth-child(4){animation-delay:.18s}
+    .product-card:nth-child(5){animation-delay:.23s}
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(12px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* featured — subtle accent */
+    .product-card.featured::after {
+      content:''; position:absolute; inset:0; border-radius:14px;
+      border:1.5px solid var(--red); pointer-events:none; z-index:2;
+      opacity:.5;
+    }
+
+    /* ─── FABRIC SWATCH ─── */
+    .fabric-image { width:100%; aspect-ratio:1; position:relative; overflow:hidden; flex-shrink:0; border-radius:14px 14px 0 0; }
+
+    .fabric-texture {
+      width:100%; height:100%;
+      position:relative;
+      background: url('tecido.png') center/cover no-repeat;
+    }
+
+    /* subtle overlay for depth */
+    .fabric-texture::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(255,255,255,.08) 0%, transparent 55%, rgba(0,0,0,.04) 100%);
+    }
+
+    /* color tint variants applied over the base image */
+    .fabric-natural  { }
+    .fabric-ivory    { filter:brightness(1.03) saturate(.9); }
+    .fabric-grey     { filter:brightness(.82) saturate(.6); }
+    .fabric-indigo   { filter:brightness(.6) saturate(1.2) hue-rotate(200deg); }
+    .fabric-sage     { filter:brightness(.78) saturate(.8) hue-rotate(80deg); }
+
+    /* badges on image */
+    .width-badge { display:none; }
+
+    .swatch-overlay { display:none; }
+    .swatch-dimension { display:none; }
+
+    /* ─── FAV BUTTON ─── */
+    .fav-btn {
+      position:absolute; top:8px; right:8px; z-index:4;
+      width:30px; height:30px; border-radius:50%;
+      background:rgba(255,255,255,.88); backdrop-filter:blur(6px);
+      border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 1px 6px rgba(0,0,0,.1);
+      transition:transform .15s;
+    }
+    .fav-btn:active { transform:scale(.88); }
+    @keyframes heartPop {
+      0%,100%{transform:scale(1)} 50%{transform:scale(1.35)}
+    }
+    .fav-btn.pop { animation:heartPop .3s ease; }
+
+    /* ─── PRODUCT INFO ─── */
+    .product-info { padding:8px 10px 10px; flex:1; display:flex; flex-direction:column; }
+
+    .product-tags { display:flex; flex-wrap:wrap; gap:3px; margin-bottom:4px; }
+
+    .tag {
+      font-size:9px; font-weight:600;
+      padding:2px 6px; border-radius:3px; letter-spacing:.2px;
+    }
+    .tag-organico { background:#E6F4E1; color:#2E7D22; }
+    .tag-reciclado{ background:#E1EEF5; color:#1A5D8A; }
+    .tag-novo     { background:var(--red-light); color:var(--red); }
+    .tag-acaba    { background:#FFF3E0; color:#B95C00; }
+
+    .product-name { font-size:12.5px; font-weight:700; line-height:1.25; margin-bottom:1px; color:var(--text); }
+    .product-ref  { font-size:9.5px; color:var(--text-light); margin-bottom:2px; letter-spacing:.3px; }
+    .product-comp { display:none; }
+
+    .product-bottom { display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:4px; }
+
+    .price-amount { font-size:16px; font-weight:800; color:var(--text); line-height:1; }
+    .price-unit   { font-size:9px; color:var(--text-light); margin-top:1px; }
+    .price-unit-m { font-size:9px; color:var(--text-light); margin-top:1px; }
+
+    .cut-btn {
+      width:32px; height:32px; border-radius:10px;
+      background:var(--text); border:none; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      transition:all .2s;
+      flex-shrink:0;
+    }
+    .cut-btn:active { transform:scale(.92); }
+
+    /* ─── CUT DRAWER (quantity selector) ─── */
+    .cut-drawer {
+      position:fixed; bottom:0; left:0; right:0;
+      background:#fff; border-radius:24px 24px 0 0;
+      z-index:201; max-height:88vh; overflow-y:auto;
+      transform:translateY(100%);
+      transition:transform .35s cubic-bezier(.32,.72,0,1);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .cut-drawer.open { transform:translateY(0); }
+
+    .cut-header {
+      padding:6px 20px 14px;
+      border-bottom:1px solid var(--border);
+    }
+    .cut-product-name {
+      font-size:17px; font-weight:800; color:var(--text);
+    }
+    .cut-product-comp {
+      font-size:12px; color:var(--text-light); margin-top:2px;
+    }
+
+    .cut-body { padding:20px; }
+
+    /* mode toggle */
+    .cut-mode-toggle {
+      display:flex; gap:0; margin-bottom:18px;
+      background:var(--cream); border-radius:12px;
+      border:1.5px solid var(--border);
+      overflow:hidden;
+      position:relative;
+    }
+    .cut-mode-btn {
+      flex:1; padding:10px 0;
+      border:none; background:transparent;
+      font-size:13px; font-weight:700;
+      color:var(--text-mid); cursor:pointer;
+      transition:color .25s, background .25s;
+      position:relative; z-index:1;
+      text-align:center;
+    }
+    .cut-mode-btn.active {
+      color:#fff; background:var(--red);
+      border-radius:10px;
+      box-shadow:0 2px 8px rgba(200,23,29,.25);
+    }
+    .cut-mode-btn small {
+      display:block; font-size:10px; font-weight:600;
+      opacity:.7; margin-top:1px;
+    }
+
+    .cut-label {
+      font-size:11px; font-weight:800; color:var(--text-mid);
+      text-transform:uppercase; letter-spacing:1.2px;
+      margin-bottom:12px;
+    }
+
+    /* stepper */
+    .cut-stepper {
+      display:flex; align-items:center; gap:0;
+      background:var(--cream); border-radius:14px;
+      border:1.5px solid var(--border);
+      overflow:hidden;
+      margin-bottom:16px;
+    }
+    .cut-stepper-btn {
+      width:52px; height:52px; border:none;
+      background:transparent; cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      font-size:20px; font-weight:700; color:var(--red);
+      transition:background .15s;
+      flex-shrink:0;
+    }
+    .cut-stepper-btn:active { background:var(--red-light); }
+    .cut-stepper-btn:disabled { opacity:.3; cursor:default; }
+    .cut-stepper-btn:disabled:active { background:transparent; }
+
+    .cut-stepper-display {
+      flex:1; text-align:center;
+      font-size:22px; font-weight:800; color:var(--text);
+      user-select:none;
+    }
+    .cut-stepper-display small {
+      font-size:13px; font-weight:600; color:var(--text-light);
+    }
+
+    /* divider "ou" */
+    .cut-or {
+      display:flex; align-items:center; gap:12px;
+      margin-bottom:16px;
+    }
+    .cut-or-line { flex:1; height:1px; background:var(--border); }
+    .cut-or-text { font-size:12px; font-weight:700; color:var(--text-light); }
+
+    /* custom input */
+    .cut-custom {
+      display:flex; align-items:center; gap:10px;
+      margin-bottom:20px;
+    }
+    .cut-input {
+      flex:1; height:52px;
+      border:1.5px solid var(--border); border-radius:14px;
+      background:var(--cream);
+      padding:0 16px;
+      font-size:16px; font-weight:700; color:var(--text);
+      outline:none; text-align:center;
+      transition:border-color .2s;
+    }
+    .cut-input:focus { border-color:var(--red); }
+    .cut-input::placeholder { color:var(--text-light); font-weight:500; }
+    .cut-suffix {
+      font-size:14px; font-weight:700; color:var(--text-mid);
+      flex-shrink:0;
+    }
+
+    /* price summary */
+    .cut-summary {
+      background:var(--cream); border-radius:14px;
+      padding:14px 16px;
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:20px;
+      border:1.5px solid var(--border);
+    }
+    .cut-summary-left {}
+    .cut-summary-label {
+      font-size:11px; font-weight:700; color:var(--text-light);
+      text-transform:uppercase; letter-spacing:.8px;
+    }
+    .cut-summary-detail {
+      font-size:12px; color:var(--text-mid); margin-top:2px;
+    }
+    .cut-summary-price {
+      font-size:24px; font-weight:800; color:var(--red);
+    }
+
+    .cut-actions {
+      display:flex; gap:10px;
+    }
+    .cut-cancel {
+      flex:1; background:var(--cream);
+      border:1.5px solid var(--border); border-radius:14px;
+      padding:15px; font-size:15px; font-weight:700;
+      color:var(--text); cursor:pointer;
+    }
+    .cut-add {
+      flex:2; background:var(--red);
+      border:none; border-radius:14px;
+      padding:15px; font-size:15px; font-weight:800;
+      color:#fff; cursor:pointer; transition:background .2s;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+    }
+    .cut-add:active { background:var(--red-dark); }
+
+    @media(min-width:768px) {
+      .cut-drawer { max-width:480px; left:50%; transform:translateX(-50%) translateY(100%); }
+      .cut-drawer.open { transform:translateX(-50%) translateY(0); }
+    }
+
+    /* ─── FABRIC ROLL ANIMATION ─── */
+    .roll-scene {
+      position:relative;
+      height:140px;
+      margin:0 20px 4px;
+      overflow:hidden;
+      display:flex;
+      align-items:flex-end;
+    }
+
+    /* ── Roll container (cylinder + top circle) ── */
+    .roll-spool {
+      width:52px;
+      height:120px;
+      border-radius:6px 6px 8px 8px;
+      flex-shrink:0;
+      position:relative; z-index:3;
+      box-shadow:2px 0 10px rgba(0,0,0,.15);
+      transition:transform .4s ease;
+    }
+    /* top circle — cross section of the roll */
+    .roll-spool::before {
+      content:''; position:absolute;
+      top:-14px; left:50%; transform:translateX(-50%);
+      width:52px; height:28px;
+      border-radius:50%;
+      background:inherit;
+      border:2px solid rgba(255,255,255,.2);
+      box-shadow:0 -2px 8px rgba(0,0,0,.15);
+      z-index:4;
+    }
+    /* wooden core in the centre of top circle */
+    .roll-spool::after {
+      content:''; position:absolute;
+      top:-8px; left:50%; transform:translateX(-50%);
+      width:14px; height:14px;
+      border-radius:50%;
+      background:radial-gradient(circle, #F5EBD8 30%, #B8935A 55%, #8B6F47 80%, #6B5535 100%);
+      z-index:5;
+    }
+
+    /* unrolled fabric extending to the right */
+    .roll-fabric {
+      height:100px;
+      width:30px;
+      margin-left:-3px;
+      margin-bottom:0;
+      border-radius:0 8px 8px 0;
+      position:relative; z-index:2;
+      transition:width .4s cubic-bezier(.34,1.56,.64,1);
+      min-width:0;
+      overflow:hidden;
+      align-self:flex-end;
+    }
+    /* woven texture */
+    .roll-fabric::before {
+      content:''; position:absolute; inset:0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(255,255,255,.08) 4px, rgba(255,255,255,.08) 5px),
+        repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(0,0,0,.04) 4px, rgba(0,0,0,.04) 5px);
+    }
+    /* sheen */
+    .roll-fabric::after {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(255,255,255,.2) 0%, transparent 40%, rgba(0,0,0,.06) 100%);
+    }
+
+    /* dotted cut guide */
+    .roll-cut-guide {
+      position:absolute; right:0; top:0; bottom:0;
+      width:2px;
+      border-right:2px dashed rgba(255,255,255,.5);
+      z-index:4;
+      opacity:0;
+      transition:opacity .3s;
+    }
+    .roll-fabric:hover .roll-cut-guide,
+    .roll-scene.active .roll-cut-guide { opacity:1; }
+
+    /* label on fabric */
+    .roll-cm-label {
+      position:absolute; bottom:6px; right:8px;
+      font-size:10px; font-weight:800;
+      color:rgba(255,255,255,.85);
+      z-index:5;
+      text-shadow:0 1px 3px rgba(0,0,0,.3);
+      transition:opacity .2s;
+      white-space:nowrap;
+    }
+
+    /* ── Scissors animation ── */
+    .roll-scissors {
+      position:absolute;
+      right:0; top:0;
+      width:36px; height:36px;
+      z-index:10;
+      opacity:0;
+      transform:translateY(-10px) rotate(-20deg);
+      transition:none;
+      pointer-events:none;
+    }
+
+    /* cut piece */
+    .roll-cut-piece {
+      position:absolute;
+      right:0; top:0;
+      height:100px; width:20px;
+      border-radius:0 8px 8px 0;
+      z-index:6;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    /* confirmation overlay inside drawer */
+    .cut-confirm-overlay {
+      position:absolute; inset:0;
+      background:rgba(255,255,255,.97);
+      z-index:20;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:16px;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .4s;
+      border-radius:24px 24px 0 0;
+    }
+    .cut-confirm-overlay.show {
+      opacity:1;
+      pointer-events:all;
+    }
+
+    .confirm-check {
+      width:72px; height:72px;
+      border-radius:50%;
+      background:var(--red);
+      display:flex; align-items:center; justify-content:center;
+      animation:confirmPop .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes confirmPop {
+      0%   { transform:scale(0); opacity:0; }
+      100% { transform:scale(1); opacity:1; }
+    }
+
+    .confirm-scissors {
+      animation:confirmScissorsWiggle 1s ease .3s both;
+    }
+    @keyframes confirmScissorsWiggle {
+      0%,100% { transform:rotate(0deg); }
+      25% { transform:rotate(-12deg); }
+      75% { transform:rotate(12deg); }
+    }
+
+    .confirm-title {
+      font-size:18px; font-weight:800; color:var(--text);
+      text-align:center;
+      animation:confirmFade .4s ease .2s both;
+    }
+    .confirm-sub {
+      font-size:13px; color:var(--text-mid); text-align:center;
+      max-width:260px; line-height:1.5;
+      animation:confirmFade .4s ease .35s both;
+    }
+    @keyframes confirmFade {
+      0%   { opacity:0; transform:translateY(10px); }
+      100% { opacity:1; transform:translateY(0); }
+    }
+
+    .confirm-done-btn {
+      margin-top:8px;
+      background:var(--red); color:#fff; border:none;
+      border-radius:14px; padding:14px 40px;
+      font-size:15px; font-weight:800;
+      cursor:pointer; transition:background .2s;
+      animation:confirmFade .4s ease .5s both;
+    }
+    .confirm-done-btn:active { background:var(--red-dark); }
+
+    /* ─── STOCK BADGE ON ROLL ─── */
+    .roll-stock {
+      display:flex; align-items:center; gap:5px;
+      margin:4px 20px 0;
+      font-size:11px; font-weight:700; color:var(--text-mid);
+    }
+    .roll-stock-dot {
+      width:8px; height:8px; border-radius:50%;
+    }
+    .roll-stock-dot.green  { background:#2E7D22; }
+    .roll-stock-dot.orange { background:#B95C00; }
+    .roll-stock-dot.red    { background:var(--red); }
+
+    /* ─── INFO BACKDROP (collapsible details) ─── */
+    .cut-info-toggle {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 20px;
+      cursor:pointer;
+      border-bottom:1px solid var(--border);
+      user-select:none;
+    }
+    .cut-info-toggle-label {
+      font-size:12px; font-weight:700; color:var(--text-mid);
+      display:flex; align-items:center; gap:6px;
+    }
+    .cut-info-chevron {
+      width:16px; height:16px;
+      transition:transform .25s;
+    }
+    .cut-info-toggle.open .cut-info-chevron {
+      transform:rotate(180deg);
+    }
+
+    .cut-info-panel {
+      max-height:0; overflow:hidden;
+      transition:max-height .3s ease;
+      background:var(--cream);
+      border-bottom:1px solid var(--border);
+    }
+    .cut-info-panel.open {
+      max-height:400px;
+    }
+    .cut-info-grid {
+      padding:14px 20px;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:10px 16px;
+    }
+    .info-item {}
+    .info-label {
+      font-size:10px; font-weight:700; color:var(--text-light);
+      text-transform:uppercase; letter-spacing:.8px;
+      margin-bottom:2px;
+    }
+    .info-value {
+      font-size:12px; font-weight:600; color:var(--text);
+    }
+    .info-item.full { grid-column:1/-1; }
+
+    /* wash icons */
+    .wash-icons {
+      display:flex; gap:8px; margin-top:4px;
+    }
+    .wash-icon {
+      width:28px; height:28px;
+      border-radius:6px;
+      border:1.5px solid var(--border);
+      background:#fff;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* price per meter on card */
+    .price-unit-m {
+      font-size:10px; color:var(--text-light); margin-top:1px;
+    }
+
+    /* ─── BOTTOM NAV ─── */
+    .bottom-nav {
+      position:fixed; bottom:0; left:0; right:0;
+      height:var(--nav-h);
+      background:#fff; border-top:1px solid var(--border);
+      box-shadow:0 -4px 24px rgba(0,0,0,.09);
+      display:flex; align-items:center; justify-content:space-around;
+      padding:0 8px; z-index:100;
+    }
+
+    .nav-item {
+      flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
+      padding:8px 4px; border-radius:12px; cursor:pointer;
+      position:relative; transition:all .2s;
+    }
+    .nav-icon  { color:var(--text-light); display:flex; align-items:center; justify-content:center; transition:color .2s; }
+    .nav-label { font-size:10px; font-weight:600; color:var(--text-light); letter-spacing:.2px; transition:color .2s; }
+
+    .nav-item.active .nav-icon  { color:var(--red); }
+    .nav-item.active .nav-label { color:var(--red); }
+    .nav-item.active::before {
+      content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+      width:28px; height:3px; background:var(--red); border-radius:0 0 4px 4px;
+    }
+
+    .nav-badge {
+      position:absolute; top:5px; right:12px;
+      width:15px; height:15px; border-radius:50%;
+      background:var(--red); color:#fff;
+      font-size:9px; font-weight:700;
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    /* ─── FILTER DRAWER ─── */
+    .overlay {
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.4); backdrop-filter:blur(3px);
+      z-index:200; opacity:0; pointer-events:none;
+      transition:opacity .3s;
+    }
+    .overlay.open { opacity:1; pointer-events:all; }
+
+    .drawer {
+      position:fixed; bottom:0; left:0; right:0;
+      background:#fff; border-radius:24px 24px 0 0;
+      z-index:201; max-height:88vh; overflow-y:auto;
+      transform:translateY(100%);
+      transition:transform .35s cubic-bezier(.32,.72,0,1);
+    }
+    .drawer.open { transform:translateY(0); }
+
+    .drawer-handle { width:40px; height:4px; background:var(--border); border-radius:2px; margin:14px auto 8px; }
+
+    .drawer-head {
+      padding:6px 20px 16px;
+      display:flex; align-items:center; justify-content:space-between;
+      border-bottom:1px solid var(--border);
+    }
+    .drawer-title  { font-size:19px; font-weight:800; }
+    .drawer-reset  { font-size:14px; color:var(--red); font-weight:700; background:none; border:none; cursor:pointer; }
+
+    .drawer-section { padding:18px 20px; border-bottom:1px solid var(--border); }
+    .drawer-section:last-of-type { border-bottom:none; }
+
+    .section-label {
+      font-size:11px; font-weight:800; color:var(--text-mid);
+      text-transform:uppercase; letter-spacing:1.2px; margin-bottom:13px;
+    }
+
+    .opt-wrap  { display:flex; flex-wrap:wrap; gap:8px; }
+    .opt {
+      padding:8px 16px; border-radius:24px;
+      border:1.5px solid var(--border);
+      font-size:13px; font-weight:600; color:var(--text-mid);
+      cursor:pointer; transition:all .2s;
+    }
+    .opt.on { border-color:var(--red); background:var(--red-light); color:var(--red); }
+
+    /* color swatches */
+    .color-wrap { display:flex; flex-wrap:wrap; gap:12px; }
+    .color-opt  { display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; }
+    .color-dot  {
+      width:38px; height:38px; border-radius:50%;
+      border:2.5px solid transparent;
+      box-shadow:0 2px 8px rgba(0,0,0,.12);
+      transition:border-color .2s;
+    }
+    .color-opt.on .color-dot { border-color:var(--red); }
+    .color-name { font-size:10px; color:var(--text-light); font-weight:600; }
+
+    /* brightness */
+    .bright-wrap { display:flex; gap:8px; }
+    .bright-opt {
+      flex:1; padding:12px 4px; border-radius:12px;
+      border:1.5px solid var(--border);
+      font-size:12px; font-weight:700; color:var(--text-mid);
+      cursor:pointer; transition:all .2s;
+      display:flex; flex-direction:column; align-items:center; gap:7px;
+      text-align:center;
+    }
+    .bright-opt.on { border-color:var(--red); background:var(--red-light); color:var(--red); }
+
+    .drawer-actions {
+      padding:16px 20px 36px;
+      display:flex; gap:10px;
+    }
+    .btn-cancel {
+      flex:1; background:var(--cream);
+      border:1.5px solid var(--border); border-radius:14px;
+      padding:15px; font-size:15px; font-weight:700;
+      color:var(--text); cursor:pointer;
+    }
+    .btn-apply {
+      flex:2; background:var(--red);
+      border:none; border-radius:14px;
+      padding:15px; font-size:15px; font-weight:800;
+      color:#fff; cursor:pointer; transition:background .2s;
+    }
+    .btn-apply:active { background:var(--red-dark); }
+
+    /* ─── TOAST ─── */
+    .toast {
+      position:fixed;
+      bottom:calc(var(--nav-h) + 14px); left:50%;
+      transform:translateX(-50%) translateY(16px);
+      background:var(--text); color:#fff;
+      padding:10px 20px; border-radius:24px;
+      font-size:13px; font-weight:700;
+      opacity:0; pointer-events:none;
+      transition:all .3s; white-space:nowrap;
+      z-index:400;
+    }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    /* ─── DESKTOP CENTERING ─── */
+    @media(min-width:520px) {
+      .product-grid { grid-template-columns:1fr 1fr 1fr; }
+    }
+    @media(min-width:768px) {
+      .header, .bottom-nav {
+        max-width:480px; left:50%; right:auto;
+        transform:translateX(-50%);
+      }
+      .main    { max-width:480px; margin-left:auto; margin-right:auto; }
+      .overlay { max-width:none; }
+      .drawer  { max-width:480px; left:50%; transform:translateX(-50%) translateY(100%); border-radius:24px 24px 0 0; }
+      .drawer.open { transform:translateX(-50%) translateY(0); }
+    }
+
+    /* ─── SECTION DIVIDER ─── */
+    .section-divider {
+      padding:20px 16px 0;
+      display:flex; align-items:center; gap:12px;
+    }
+    .divider-line { flex:1; height:1px; background:var(--border); }
+    .divider-text { font-size:11px; font-weight:700; color:var(--text-light); letter-spacing:1.5px; text-transform:uppercase; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════
+     HEADER
+═══════════════════════════════ -->
+<header class="header">
+  <a href="#" class="logo">
+    <img class="logo-img" src="logo.png" alt="Mundo dos Tecidos">
+  </a>
+
+  <div class="header-actions">
+    <button class="icon-btn" aria-label="Pesquisar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5A5A" stroke-width="2.2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+    <button class="icon-btn" aria-label="Carrinho" id="headerCartBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A5A5A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <span class="cart-badge" id="headerBadge">2</span>
+    </button>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════
+     MAIN
+═══════════════════════════════ -->
+<main class="main">
+
+  <!-- PROMO STRIP -->
+  <div class="promo-strip" aria-hidden="true">
+    <div class="promo-track">
+      <div class="promo-item"><span class="promo-dot"></span>Frete grátis acima de €50</div>
+      <div class="promo-item"><span class="promo-dot"></span>Amostras 5×5 cm</div>
+      <div class="promo-item"><span class="promo-dot"></span>100% Fibras Naturais</div>
+      <div class="promo-item"><span class="promo-dot"></span>Desde 1987 em Porto</div>
+      <div class="promo-item"><span class="promo-dot"></span>Nova Coleção Primavera</div>
+      <div class="promo-item"><span class="promo-dot"></span>Frete grátis acima de €50</div>
+      <div class="promo-item"><span class="promo-dot"></span>Amostras 5×5 cm</div>
+      <div class="promo-item"><span class="promo-dot"></span>100% Fibras Naturais</div>
+      <div class="promo-item"><span class="promo-dot"></span>Desde 1987 em Porto</div>
+      <div class="promo-item"><span class="promo-dot"></span>Nova Coleção Primavera</div>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <div class="hero">
+    <div class="hero-weave"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="white"/></svg>
+        Nova Coleção · Primavera 2025
+      </div>
+      <h1 class="hero-title">Linho &amp; Algodão<br>Carrara</h1>
+      <p class="hero-detail">140 cm · 87% Linho / 13% Algodão · Pré-lavado<br>Pedido mínimo 0,4 m</p>
+      <div class="hero-price-pill">
+        <span class="pill-price">15,90€</span>
+        <span class="pill-label">por metro<br>140 cm largura</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-wrap">
+    <div class="search-bar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AEAEB2" stroke-width="2.5" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="search" placeholder="Pesquisar tecidos, cores, composição…" />
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#AEAEB2" stroke-width="2.2" stroke-linecap="round">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- FILTER CHIPS -->
+  <div class="filter-section">
+    <div class="filter-scroll">
+      <button class="filter-btn active" id="drawerToggle" onclick="openDrawer()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/>
+        </svg>
+        Filtros
+      </button>
+      <button class="filter-chip active" onclick="selectChip(this)">Todos</button>
+      <button class="filter-chip" onclick="selectChip(this)">🌿 Orgânico</button>
+      <button class="filter-chip" onclick="selectChip(this)">♻️ Reciclado</button>
+      <button class="filter-chip" onclick="selectChip(this)">✨ Novidades</button>
+      <button class="filter-chip" onclick="selectChip(this)">🔥 Acaba Rápido</button>
+    </div>
+  </div>
+
+  <!-- CATALOG HEADER -->
+  <div class="catalog-header">
+    <div>
+      <div class="catalog-title">Linho Algodão</div>
+      <div class="catalog-count">5 variações disponíveis</div>
+    </div>
+    <div class="view-toggle">
+      <button class="view-btn active" onclick="setView(this,'grid')" aria-label="Grelha">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+      </button>
+      <button class="view-btn" onclick="setView(this,'list')" aria-label="Lista">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- SORT -->
+  <div class="sort-row">
+    <span class="sort-label">Ordenar por</span>
+    <select class="sort-select">
+      <option>Mais Popular</option>
+      <option>Preço: Menor</option>
+      <option>Mais Recente</option>
+      <option>A–Z</option>
+    </select>
+  </div>
+
+  <!-- SECTION DIVIDER -->
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <span class="divider-text">Coleção Linho Algodão</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- ═══ PRODUCT GRID ═══ -->
+  <div class="product-grid" id="productGrid">
+
+    <!-- ── CARD 1: Carrara 1 ── -->
+    <article class="product-card" data-ref="LACR001" data-price="15.90" data-price-cm="0.80" data-color="Branco Sujo" data-weight="320" data-use="Vestidos, Calções, Calças, Saias" data-stock="10" data-desc="Tecido de linho e algodão pré-lavado, de boa qualidade.">
+      <div class="fabric-image">
+        <div class="fabric-texture fabric-natural"></div>
+        <span class="width-badge">140 cm</span>
+        <button class="fav-btn" onclick="toggleFav(this)" aria-label="Favorito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8171D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </button>
+        <div class="swatch-overlay">
+          <span class="swatch-dimension">Mín. 0,4 m</span>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-tags">
+          <span class="tag tag-organico">Orgânico</span>
+          <span class="tag tag-novo">Novo</span>
+        </div>
+        <div class="product-name">Linho Algodão Carrara 1</div>
+        <div class="product-ref">LACR001</div>
+        <div class="product-comp">87% Linho · 13% Algodão</div>
+        <div class="product-bottom">
+          <div>
+            <div class="price-amount">15,90€</div>
+            <div class="price-unit-m">/metro</div>
+          </div>
+          <button class="cut-btn" onclick="openCutDrawer(this)" aria-label="Cortar tecido">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── CARD 2: Carrara 2 ── -->
+    <article class="product-card featured" data-ref="LACR002" data-price="15.90" data-price-cm="0.80" data-color="Marfim" data-weight="320" data-use="Vestidos, Blusas, Cortinas leves" data-stock="3" data-desc="Tecido de linho e algodão pré-lavado, toque suave e elegante.">
+      <div class="fabric-image">
+        <div class="fabric-texture fabric-ivory"></div>
+        <span class="width-badge">140 cm</span>
+        <button class="fav-btn active" onclick="toggleFav(this)" aria-label="Favorito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#C8171D" stroke="#C8171D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </button>
+        <div class="swatch-overlay">
+          <span class="swatch-dimension">Mín. 0,4 m</span>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-tags">
+          <span class="tag tag-acaba">Acaba Rápido</span>
+          <span class="tag tag-reciclado">Reciclado</span>
+        </div>
+        <div class="product-name">Linho Algodão Carrara 2</div>
+        <div class="product-ref">LACR002</div>
+        <div class="product-comp">87% Linho · 13% Algodão</div>
+        <div class="product-bottom">
+          <div>
+            <div class="price-amount">15,90€</div>
+            <div class="price-unit-m">/metro</div>
+          </div>
+          <button class="cut-btn" onclick="openCutDrawer(this)" aria-label="Cortar tecido">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── CARD 3: Carrara 3 ── -->
+    <article class="product-card" data-ref="LACR003" data-price="15.90" data-price-cm="0.80" data-color="Cinza Pedra" data-weight="320" data-use="Calças, Blazers, Decoração" data-stock="18" data-desc="Tecido de linho e algodão pré-lavado, textura rústica natural.">
+      <div class="fabric-image">
+        <div class="fabric-texture fabric-grey"></div>
+        <span class="width-badge">140 cm</span>
+        <button class="fav-btn" onclick="toggleFav(this)" aria-label="Favorito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8171D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </button>
+        <div class="swatch-overlay">
+          <span class="swatch-dimension">Mín. 0,4 m</span>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-tags">
+          <span class="tag tag-organico">Orgânico</span>
+        </div>
+        <div class="product-name">Linho Algodão Carrara 3</div>
+        <div class="product-ref">LACR003</div>
+        <div class="product-comp">87% Linho · 13% Algodão</div>
+        <div class="product-bottom">
+          <div>
+            <div class="price-amount">15,90€</div>
+            <div class="price-unit-m">/metro</div>
+          </div>
+          <button class="cut-btn" onclick="openCutDrawer(this)" aria-label="Cortar tecido">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── CARD 4: Carrara 4 ── -->
+    <article class="product-card" data-ref="LACR004" data-price="15.90" data-price-cm="0.80" data-color="Azul Índigo" data-weight="320" data-use="Camisas, Calções, Saias" data-stock="7" data-desc="Tecido de linho e algodão pré-lavado, tom índigo profundo.">
+      <div class="fabric-image">
+        <div class="fabric-texture fabric-indigo"></div>
+        <span class="width-badge">140 cm</span>
+        <button class="fav-btn" onclick="toggleFav(this)" aria-label="Favorito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8171D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </button>
+        <div class="swatch-overlay">
+          <span class="swatch-dimension">Mín. 0,4 m</span>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-tags">
+          <span class="tag tag-novo">Novo</span>
+          <span class="tag tag-acaba">Acaba Rápido</span>
+        </div>
+        <div class="product-name">Linho Algodão Carrara 4</div>
+        <div class="product-ref">LACR004</div>
+        <div class="product-comp">87% Linho · 13% Algodão</div>
+        <div class="product-bottom">
+          <div>
+            <div class="price-amount">15,90€</div>
+            <div class="price-unit-m">/metro</div>
+          </div>
+          <button class="cut-btn" onclick="openCutDrawer(this)" aria-label="Cortar tecido">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── CARD 5: Carrara 5 ── -->
+    <article class="product-card" data-ref="LACR005" data-price="15.90" data-price-cm="0.80" data-color="Verde Musgo" data-weight="320" data-use="Vestidos, Saias, Almofadas" data-stock="12" data-desc="Tecido de linho e algodão pré-lavado, verde suave natural.">
+      <div class="fabric-image">
+        <div class="fabric-texture fabric-sage"></div>
+        <span class="width-badge">140 cm</span>
+        <button class="fav-btn" onclick="toggleFav(this)" aria-label="Favorito">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8171D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </button>
+        <div class="swatch-overlay">
+          <span class="swatch-dimension">Mín. 0,4 m</span>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-tags">
+          <span class="tag tag-reciclado">Reciclado</span>
+          <span class="tag tag-organico">Orgânico</span>
+        </div>
+        <div class="product-name">Linho Algodão Carrara 5</div>
+        <div class="product-ref">LACR005</div>
+        <div class="product-comp">87% Linho · 13% Algodão</div>
+        <div class="product-bottom">
+          <div>
+            <div class="price-amount">15,90€</div>
+            <div class="price-unit-m">/metro</div>
+          </div>
+          <button class="cut-btn" onclick="openCutDrawer(this)" aria-label="Cortar tecido">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+              <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+              <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+              <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /product-grid -->
+
+</main>
+
+
+<!-- ═══════════════════════════════
+     BOTTOM NAVIGATION
+═══════════════════════════════ -->
+<nav class="bottom-nav" role="navigation" aria-label="Navegação principal">
+
+  <div class="nav-item" onclick="setNav(this)">
+    <div class="nav-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+    </div>
+    <span class="nav-label">Início</span>
+  </div>
+
+  <div class="nav-item active" onclick="setNav(this)">
+    <div class="nav-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+      </svg>
+    </div>
+    <span class="nav-label">Catálogo</span>
+  </div>
+
+  <div class="nav-item" onclick="setNav(this)">
+    <div class="nav-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+      </svg>
+    </div>
+    <span class="nav-label">Favoritos</span>
+  </div>
+
+  <div class="nav-item" onclick="setNav(this)" style="position:relative">
+    <div class="nav-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+    </div>
+    <span class="nav-label">Carrinho</span>
+    <span class="nav-badge" id="navBadge">2</span>
+  </div>
+
+  <div class="nav-item" onclick="setNav(this)">
+    <div class="nav-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </div>
+    <span class="nav-label">Perfil</span>
+  </div>
+
+</nav>
+
+
+<!-- ═══════════════════════════════
+     FILTER DRAWER
+═══════════════════════════════ -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Filtros">
+  <div class="drawer-handle"></div>
+  <div class="drawer-head">
+    <span class="drawer-title">Filtros</span>
+    <button class="drawer-reset" onclick="resetFilters()">Limpar tudo</button>
+  </div>
+
+  <!-- Categoria -->
+  <div class="drawer-section">
+    <div class="section-label">Categoria</div>
+    <div class="opt-wrap">
+      <div class="opt on" onclick="this.classList.toggle('on')">Linho</div>
+      <div class="opt"    onclick="this.classList.toggle('on')">Algodão</div>
+      <div class="opt"    onclick="this.classList.toggle('on')">Seda</div>
+      <div class="opt"    onclick="this.classList.toggle('on')">Veludo</div>
+      <div class="opt"    onclick="this.classList.toggle('on')">Lã</div>
+      <div class="opt"    onclick="this.classList.toggle('on')">Mistura</div>
+    </div>
+  </div>
+
+  <!-- Cor -->
+  <div class="drawer-section">
+    <div class="section-label">Cor</div>
+    <div class="color-wrap">
+      <div class="color-opt on" onclick="this.classList.toggle('on')">
+        <div class="color-dot" style="background:#D4C4A8"></div>
+        <span class="color-name">Natural</span>
+      </div>
+      <div class="color-opt" onclick="this.classList.toggle('on')">
+        <div class="color-dot" style="background:#EDE8E0; border:1px solid #ddd"></div>
+        <span class="color-name">Branco</span>
+      </div>
+      <div class="color-opt" onclick="this.classList.toggle('on')">
+        <div class="color-dot" style="background:#B4ACA3"></div>
+        <span class="color-name">Cinza</span>
+      </div>
+      <div class="color-opt on" onclick="this.classList.toggle('on')">
+        <div class="color-dot" style="background:#3D4F6B"></div>
+        <span class="color-name">Índigo</span>
+      </div>
+      <div class="color-opt" onclick="this.classList.toggle('on')">
+        <div class="color-dot" style="background:#7D8E7A"></div>
+        <span class="color-name">Verde</span>
+      </div>
+      <div class="color-opt" onclick="this.classList.toggle('on')">
+        <div class="color-dot" style="background:#C8171D"></div>
+        <span class="color-name">Vermelho</span>
+      </div>
+      <div class="color-opt" onclick="this.classList.toggle('on')">
+        <div class="color-dot" style="background:#1A1A1A"></div>
+        <span class="color-name">Preto</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brilho -->
+  <div class="drawer-section">
+    <div class="section-label">Brilho</div>
+    <div class="bright-wrap">
+      <div class="bright-opt on" onclick="selectBright(this)">
+        <!-- Matte icon -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="2" x2="12" y2="4"/>
+          <line x1="12" y1="20" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="4" y2="12"/>
+          <line x1="20" y1="12" x2="22" y2="12"/>
+        </svg>
+        Mate
+      </div>
+      <div class="bright-opt" onclick="selectBright(this)">
+        <!-- Semi-gloss icon -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="2" x2="12" y2="4"/>
+          <line x1="12" y1="20" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="4" y2="12"/>
+          <line x1="20" y1="12" x2="22" y2="12"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+        </svg>
+        Semi-brilho
+      </div>
+      <div class="bright-opt" onclick="selectBright(this)">
+        <!-- Gloss icon -->
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        Brilhante
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-actions">
+    <button class="btn-cancel" onclick="closeDrawer()">Cancelar</button>
+    <button class="btn-apply" onclick="applyFilters()">Ver Resultados</button>
+  </div>
+</div>
+
+
+<!-- ═══ CUT DRAWER ═══ -->
+<div class="overlay" id="cutOverlay" onclick="closeCutDrawer()"></div>
+<div class="cut-drawer" id="cutDrawer" role="dialog" aria-modal="true" aria-label="Cortar tecido">
+  <div class="drawer-handle"></div>
+  <div class="cut-header">
+    <div class="cut-product-name" id="cutName">—</div>
+    <div class="cut-product-comp" id="cutComp">87% Linho · 13% Algodão · 140 cm</div>
+  </div>
+
+  <!-- Info backdrop (collapsible) -->
+  <div class="cut-info-toggle" id="infoToggle" onclick="toggleInfo()">
+    <span class="cut-info-toggle-label">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      Informações do tecido
+    </span>
+    <svg class="cut-info-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="cut-info-panel" id="infoPanel">
+    <div class="cut-info-grid">
+      <div class="info-item full">
+        <div class="info-label">Descrição</div>
+        <div class="info-value" id="infoDesc">—</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Referência</div>
+        <div class="info-value" id="infoRef">—</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Cor</div>
+        <div class="info-value" id="infoColor">—</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Material</div>
+        <div class="info-value">87% Linho, 13% Algodão</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Largura</div>
+        <div class="info-value">140 cm</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Peso</div>
+        <div class="info-value" id="infoWeight">—</div>
+      </div>
+      <div class="info-item">
+        <div class="info-label">Pedido mínimo</div>
+        <div class="info-value">0,4 m</div>
+      </div>
+      <div class="info-item full">
+        <div class="info-label">Utilização</div>
+        <div class="info-value" id="infoUse">—</div>
+      </div>
+      <div class="info-item full">
+        <div class="info-label">Lavagem</div>
+        <div class="wash-icons">
+          <!-- Machine wash 30° -->
+          <div class="wash-icon" title="Lavar à máquina 30°C">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 6h18v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6z"/><path d="M3 6l2-4h14l2 4"/>
+              <circle cx="12" cy="14" r="4"/><text x="12" y="16" text-anchor="middle" font-size="6" fill="currentColor" stroke="none" font-weight="700">30</text>
+            </svg>
+          </div>
+          <!-- No bleach -->
+          <div class="wash-icon" title="Não usar lixívia">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <polygon points="12 2 22 20 2 20"/>
+              <line x1="7" y1="17" x2="17" y2="7"/>
+            </svg>
+          </div>
+          <!-- Iron low -->
+          <div class="wash-icon" title="Passar a ferro baixa temperatura">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 18h13a5 5 0 005-5V8H8L3 18z"/>
+              <circle cx="12" cy="14" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Fabric Roll Animation ── -->
+  <div class="roll-scene" id="rollScene">
+    <div class="roll-spool" id="rollSpool"></div>
+    <div class="roll-fabric" id="rollFabric" style="width:30px">
+      <div class="roll-cut-guide"></div>
+      <span class="roll-cm-label" id="rollCmLabel">0,4 m</span>
+    </div>
+    <!-- Scissors SVG (hidden until cut) -->
+    <svg class="roll-scissors" id="rollScissors" viewBox="0 0 24 24" fill="none" stroke="#C8171D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+      <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+      <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+      <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+    </svg>
+    <!-- Cut piece that falls -->
+    <div class="roll-cut-piece" id="rollCutPiece"></div>
+  </div>
+  <!-- Stock info below roll -->
+  <div class="roll-stock" id="rollStock">
+    <span class="roll-stock-dot green" id="rollStockDot"></span>
+    <span id="rollStockText">10 m em stock</span>
+  </div>
+
+  <div class="cut-body">
+
+    <!-- Mode toggle: metros vs cm -->
+    <div class="cut-mode-toggle">
+      <button class="cut-mode-btn active" id="modeMBtn" onclick="setCutMode('m')">
+        Por Metro<small>15,90€/m</small>
+      </button>
+      <button class="cut-mode-btn" id="modeCmBtn" onclick="setCutMode('cm')">
+        Por Retalho<small>0,80€ / 5×5 cm</small>
+      </button>
+    </div>
+
+    <div class="cut-label" id="cutLabel">Quantidade em metros (mín. 0,4 m)</div>
+    <div class="cut-stepper">
+      <button class="cut-stepper-btn" onclick="cutStep(-1)" id="cutMinus" aria-label="Menos">−</button>
+      <div class="cut-stepper-display"><span id="cutQty">0,4</span> <small id="cutQtyUnit">m</small></div>
+      <button class="cut-stepper-btn" onclick="cutStep(1)" aria-label="Mais">+</button>
+    </div>
+
+    <div class="cut-or">
+      <div class="cut-or-line"></div>
+      <span class="cut-or-text" id="cutOrText">ou digite a metragem</span>
+      <div class="cut-or-line"></div>
+    </div>
+
+    <div class="cut-custom">
+      <input class="cut-input" id="cutInput" type="number" min="0.4" step="0.1" placeholder="Ex: 2.5" oninput="cutCustom(this.value)">
+      <span class="cut-suffix" id="cutSuffix">metros</span>
+    </div>
+
+    <div class="cut-summary">
+      <div class="cut-summary-left">
+        <div class="cut-summary-label">Total estimado</div>
+        <div class="cut-summary-detail" id="cutDetail">1 × 0,80€</div>
+      </div>
+      <div class="cut-summary-price" id="cutPrice">0,80€</div>
+    </div>
+
+    <div class="cut-actions">
+      <button class="cut-cancel" onclick="closeCutDrawer()">Cancelar</button>
+      <button class="cut-add" id="cutAddBtn" onclick="confirmCut()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+          <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+          <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+          <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+        </svg>
+        Cortar e adicionar
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Confirmation Overlay ── -->
+  <div class="cut-confirm-overlay" id="cutConfirm">
+    <div class="confirm-check">
+      <svg class="confirm-scissors" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+        <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+        <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+        <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+      </svg>
+    </div>
+    <div class="confirm-title">Tecido cortado!</div>
+    <div class="confirm-sub" id="confirmMsg">Adicionado à sua sacola.</div>
+    <button class="confirm-done-btn" onclick="closeConfirm()">Continuar a comprar</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<!-- ═══════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════ -->
+<script>
+  let cartCount = 2;
+
+  /* ── Drawer ── */
+  function openDrawer() {
+    document.getElementById('overlay').classList.add('open');
+    document.getElementById('drawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    document.getElementById('overlay').classList.remove('open');
+    document.getElementById('drawer').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function applyFilters() {
+    closeDrawer();
+    toast('Filtros aplicados ✓');
+  }
+  function resetFilters() {
+    document.querySelectorAll('.opt, .color-opt').forEach(el => el.classList.remove('on'));
+    document.querySelectorAll('.bright-opt').forEach(el => el.classList.remove('on'));
+    document.querySelector('.bright-opt').classList.add('on');
+  }
+
+  /* ── Filter chips ── */
+  function selectChip(btn) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  /* ── Brightness (radio-like) ── */
+  function selectBright(el) {
+    document.querySelectorAll('.bright-opt').forEach(b => b.classList.remove('on'));
+    el.classList.add('on');
+  }
+
+  /* ── Favourite ── */
+  function toggleFav(btn) {
+    btn.classList.toggle('active');
+    btn.classList.add('pop');
+    btn.addEventListener('animationend', () => btn.classList.remove('pop'), { once: true });
+
+    const path = btn.querySelector('path');
+    if (btn.classList.contains('active')) {
+      path.setAttribute('fill', '#C8171D');
+      path.setAttribute('stroke', '#C8171D');
+      toast('Adicionado aos favoritos ♥');
+    } else {
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#C8171D');
+      toast('Removido dos favoritos');
+    }
+  }
+
+  /* ── Cut drawer (quantity selector) ── */
+  let cutMode = 'm'; // 'm' = metros, 'cm' = retalhos 5×5cm
+  let cutM = 0.4; // meters (used in 'm' mode)
+  let cutPcs = 1;  // pieces (used in 'cm' mode)
+  let cutColor = '#D4C4A8';
+  let cutPricePerM = 15.90;
+  let cutPricePerPc = 0.80;
+  let cutStock = 10;
+  let isCutting = false;
+  const STEP_M = 0.1; // 10cm steps
+  const MIN_M = 0.4;
+  const MAX_ROLL_W = 260;
+  const MIN_ROLL_W = 30;
+
+  const FABRIC_COLORS = {
+    'fabric-natural': '#EDE5DA',
+    'fabric-ivory':   '#F2EDE6',
+    'fabric-grey':    '#B8B2AA',
+    'fabric-indigo':  '#4A5A72',
+    'fabric-sage':    '#8A9B85',
+  };
+
+  function openCutDrawer(btn) {
+    const card = btn.closest('.product-card');
+    const name = card.querySelector('.product-name').textContent;
+    document.getElementById('cutName').textContent = name;
+
+    // read product data
+    cutPricePerM = parseFloat(card.dataset.price) || 15.90;
+    cutPricePerPc = parseFloat(card.dataset.priceCm) || 0.80;
+    cutStock = parseFloat(card.dataset.stock) || 10;
+    const ref = card.dataset.ref || '—';
+    const color = card.dataset.color || '—';
+    const weight = card.dataset.weight || '—';
+    const use = card.dataset.use || '—';
+    const desc = card.dataset.desc || '—';
+
+    // populate info panel
+    document.getElementById('cutComp').textContent = '87% Linho · 13% Algodão · 140 cm · Ref. ' + ref;
+    document.getElementById('infoRef').textContent = ref;
+    document.getElementById('infoColor').textContent = color;
+    document.getElementById('infoWeight').textContent = weight + ' gr/m';
+    document.getElementById('infoUse').textContent = use;
+    document.getElementById('infoDesc').textContent = desc;
+
+    // stock display
+    const stockText = document.getElementById('rollStockText');
+    const stockDot = document.getElementById('rollStockDot');
+    stockText.textContent = cutStock + ' m em stock';
+    stockDot.className = 'roll-stock-dot ' + (cutStock > 5 ? 'green' : cutStock > 2 ? 'orange' : 'red');
+
+    // collapse info panel
+    document.getElementById('infoPanel').classList.remove('open');
+    document.getElementById('infoToggle').classList.remove('open');
+
+    // detect fabric color
+    const tex = card.querySelector('.fabric-texture');
+    cutColor = '#D4C4A8';
+    for (const [cls, col] of Object.entries(FABRIC_COLORS)) {
+      if (tex.classList.contains(cls)) { cutColor = col; break; }
+    }
+
+    // set roll colors (vertical cylinder with light from left)
+    document.getElementById('rollSpool').style.background =
+      'linear-gradient(90deg, ' + lighten(cutColor,18) + ' 0%, ' + cutColor + ' 45%, ' + lighten(cutColor,5) + ' 100%)';
+    document.getElementById('rollFabric').style.background = cutColor;
+    document.getElementById('rollCutPiece').style.background = cutColor;
+
+    // update mode toggle prices
+    document.getElementById('modeMBtn').innerHTML = 'Por Metro<small>' + fmtPrice(cutPricePerM) + '€/m</small>';
+    document.getElementById('modeCmBtn').innerHTML = 'Por Retalho<small>' + fmtPrice(cutPricePerPc) + '€ / 5×5 cm</small>';
+
+    // reset state
+    cutMode = 'm';
+    cutM = MIN_M;
+    cutPcs = 1;
+    isCutting = false;
+    document.getElementById('cutInput').value = '';
+    document.getElementById('cutConfirm').classList.remove('show');
+    document.getElementById('cutAddBtn').disabled = false;
+    document.getElementById('modeMBtn').classList.add('active');
+    document.getElementById('modeCmBtn').classList.remove('active');
+    document.getElementById('cutLabel').textContent = 'Quantidade em metros (mín. 0,4 m)';
+    document.getElementById('cutQtyUnit').textContent = 'm';
+    document.getElementById('cutOrText').textContent = 'ou digite a metragem';
+    document.getElementById('cutSuffix').textContent = 'metros';
+    document.getElementById('cutInput').min = '0.4';
+    document.getElementById('cutInput').step = '0.1';
+    document.getElementById('cutInput').placeholder = 'Ex: 2.5';
+    resetRollScissors();
+    updateCutUI();
+
+    document.getElementById('cutOverlay').classList.add('open');
+    document.getElementById('cutDrawer').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCutDrawer() {
+    document.getElementById('cutOverlay').classList.remove('open');
+    document.getElementById('cutDrawer').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* info toggle */
+  function toggleInfo() {
+    document.getElementById('infoPanel').classList.toggle('open');
+    document.getElementById('infoToggle').classList.toggle('open');
+  }
+
+  function setCutMode(mode) {
+    cutMode = mode;
+    document.getElementById('modeMBtn').classList.toggle('active', mode === 'm');
+    document.getElementById('modeCmBtn').classList.toggle('active', mode === 'cm');
+    document.getElementById('cutInput').value = '';
+
+    if (mode === 'm') {
+      cutM = MIN_M;
+      document.getElementById('cutLabel').textContent = 'Quantidade em metros (mín. 0,4 m)';
+      document.getElementById('cutQtyUnit').textContent = 'm';
+      document.getElementById('cutOrText').textContent = 'ou digite a metragem';
+      document.getElementById('cutSuffix').textContent = 'metros';
+      document.getElementById('cutInput').min = '0.4';
+      document.getElementById('cutInput').step = '0.1';
+      document.getElementById('cutInput').placeholder = 'Ex: 2.5';
+    } else {
+      cutPcs = 1;
+      document.getElementById('cutLabel').textContent = 'Quantidade de retalhos (5×5 cm)';
+      document.getElementById('cutQtyUnit').textContent = 'un.';
+      document.getElementById('cutOrText').textContent = 'ou digite a quantidade';
+      document.getElementById('cutSuffix').textContent = 'unidades';
+      document.getElementById('cutInput').min = '1';
+      document.getElementById('cutInput').step = '1';
+      document.getElementById('cutInput').placeholder = 'Ex: 10';
+    }
+    updateCutUI();
+  }
+
+  function cutStep(delta) {
+    if (isCutting) return;
+    if (cutMode === 'm') {
+      const d = delta > 0 ? STEP_M : -STEP_M;
+      cutM = Math.max(MIN_M, Math.min(cutStock, +(cutM + d).toFixed(2)));
+    } else {
+      cutPcs = Math.max(1, cutPcs + delta);
+    }
+    document.getElementById('cutInput').value = '';
+    updateCutUI();
+  }
+
+  function cutCustom(val) {
+    if (isCutting) return;
+    const n = parseFloat(val);
+    if (cutMode === 'm') {
+      if (!isNaN(n) && n >= 0.1) {
+        cutM = Math.min(cutStock, +(n).toFixed(2));
+      } else {
+        cutM = MIN_M;
+      }
+    } else {
+      if (!isNaN(n) && n >= 1) {
+        cutPcs = Math.floor(n);
+      } else {
+        cutPcs = 1;
+      }
+    }
+    updateCutUI();
+  }
+
+  function fmtPrice(v) {
+    return v.toFixed(2).replace('.', ',');
+  }
+
+  function updateCutUI() {
+    if (cutMode === 'm') {
+      document.getElementById('cutQty').textContent = cutM.toFixed(1).replace('.', ',');
+      document.getElementById('cutMinus').disabled = cutM <= MIN_M;
+
+      const total = cutM * cutPricePerM;
+      document.getElementById('cutDetail').textContent = cutM.toFixed(1).replace('.',',') + ' m × ' + fmtPrice(cutPricePerM) + '€';
+      document.getElementById('cutPrice').textContent = fmtPrice(total) + '€';
+
+      // update roll fabric width (extending right)
+      const pct = Math.min(cutM / Math.max(cutStock, 5), 1);
+      const w = MIN_ROLL_W + pct * (MAX_ROLL_W - MIN_ROLL_W);
+      document.getElementById('rollFabric').style.width = w + 'px';
+      document.getElementById('rollCmLabel').textContent = cutM.toFixed(1).replace('.',',') + ' m';
+
+      // spool thins as fabric unrolls
+      const spoolScale = 1 - pct * 0.25;
+      const spool = document.getElementById('rollSpool');
+      spool.style.transform = 'scaleX(' + spoolScale + ')';
+    } else {
+      document.getElementById('cutQty').textContent = cutPcs;
+      document.getElementById('cutMinus').disabled = cutPcs <= 1;
+
+      const total = cutPcs * cutPricePerPc;
+      document.getElementById('cutDetail').textContent = cutPcs + ' × ' + fmtPrice(cutPricePerPc) + '€ (5×5 cm)';
+      document.getElementById('cutPrice').textContent = fmtPrice(total) + '€';
+
+      // smaller roll for cm mode
+      const pct = Math.min(cutPcs / 50, 1);
+      const w = MIN_ROLL_W + pct * (MAX_ROLL_W - MIN_ROLL_W);
+      document.getElementById('rollFabric').style.width = w + 'px';
+      document.getElementById('rollCmLabel').textContent = cutPcs + ' retalho' + (cutPcs > 1 ? 's' : '');
+
+      const spoolScale = 1 - pct * 0.25;
+      const spool = document.getElementById('rollSpool');
+      spool.style.transform = 'scaleX(' + spoolScale + ')';
+    }
+  }
+
+  /* ── Scissors cut animation (cuts near the spool) ── */
+  function confirmCut() {
+    if (isCutting) return;
+    isCutting = true;
+    document.getElementById('cutAddBtn').disabled = true;
+
+    const fabric = document.getElementById('rollFabric');
+    const scissors = document.getElementById('rollScissors');
+    const cutPiece = document.getElementById('rollCutPiece');
+    const scene = document.getElementById('rollScene');
+    const spool = document.getElementById('rollSpool');
+
+    const spoolRect = spool.getBoundingClientRect();
+    const sceneRect = scene.getBoundingClientRect();
+    const fabricRect = fabric.getBoundingClientRect();
+
+    // position scissors near the spool (left side of fabric)
+    const scissorsX = spoolRect.right - sceneRect.left + 2;
+    scissors.style.left = scissorsX + 'px';
+    scissors.style.right = 'auto';
+    scissors.style.top = (fabricRect.top - sceneRect.top - 20) + 'px';
+
+    // step 1: scissors appear above
+    scissors.style.transition = 'opacity .25s, transform .25s';
+    scissors.style.opacity = '1';
+    scissors.style.transform = 'translateY(-6px) rotate(-30deg)';
+
+    setTimeout(() => {
+      // step 2: scissors cut down
+      scissors.style.transition = 'transform .5s cubic-bezier(.4,0,.2,1)';
+      scissors.style.transform = 'translateY(' + (fabricRect.height + 10) + 'px) rotate(10deg)';
+
+      // flash cut-line on left side of fabric
+      fabric.style.boxShadow = 'inset 3px 0 0 rgba(200,23,29,.6)';
+    }, 300);
+
+    setTimeout(() => {
+      // step 3: the fabric piece slides right and fades
+      cutPiece.style.width = fabric.offsetWidth + 'px';
+      cutPiece.style.height = fabric.offsetHeight + 'px';
+      cutPiece.style.top = (fabricRect.top - sceneRect.top) + 'px';
+      cutPiece.style.left = (fabricRect.left - sceneRect.left) + 'px';
+      cutPiece.style.borderRadius = '0 8px 8px 0';
+      cutPiece.style.opacity = '1';
+      cutPiece.style.transition = 'transform .6s ease, opacity .6s ease';
+
+      requestAnimationFrame(() => {
+        cutPiece.style.transform = 'translateX(30px) translateY(20px) rotate(3deg)';
+        cutPiece.style.opacity = '0';
+      });
+
+      // shrink the roll's fabric to near zero
+      fabric.style.transition = 'width .4s ease, opacity .3s ease';
+      fabric.style.width = '6px';
+      fabric.style.boxShadow = 'none';
+
+      // hide scissors
+      scissors.style.transition = 'opacity .3s';
+      scissors.style.opacity = '0';
+    }, 800);
+
+    setTimeout(() => {
+      // step 4: show confirmation overlay
+      cartCount++;
+      document.getElementById('headerBadge').textContent = cartCount;
+      document.getElementById('navBadge').textContent = cartCount;
+
+      const name = document.getElementById('cutName').textContent;
+      const qtyLabel = cutMode === 'm'
+        ? cutM.toFixed(1).replace('.',',') + ' m'
+        : cutPcs + ' retalho' + (cutPcs > 1 ? 's' : '') + ' (5×5 cm)';
+      document.getElementById('confirmMsg').textContent =
+        qtyLabel + ' de ' + name + ' cortado e adicionado à sua sacola.';
+      document.getElementById('cutConfirm').classList.add('show');
+    }, 1400);
+  }
+
+  function closeConfirm() {
+    document.getElementById('cutConfirm').classList.remove('show');
+    closeCutDrawer();
+  }
+
+  function resetRollScissors() {
+    const scissors = document.getElementById('rollScissors');
+    const cutPiece = document.getElementById('rollCutPiece');
+    const fabric = document.getElementById('rollFabric');
+    const spool = document.getElementById('rollSpool');
+
+    scissors.style.transition = 'none';
+    scissors.style.opacity = '0';
+    scissors.style.transform = 'translateY(-10px) rotate(-20deg)';
+    scissors.style.left = 'auto';
+    scissors.style.right = '0';
+
+    cutPiece.style.transition = 'none';
+    cutPiece.style.opacity = '0';
+    cutPiece.style.transform = 'none';
+
+    fabric.style.boxShadow = 'none';
+    fabric.style.opacity = '1';
+    fabric.style.transition = 'width .4s cubic-bezier(.34,1.56,.64,1)';
+
+    spool.style.transform = 'scaleX(1)';
+  }
+
+  function lighten(hex, pct) {
+    const num = parseInt(hex.replace('#',''), 16);
+    const r = Math.min(255, (num >> 16) + pct);
+    const g = Math.min(255, ((num >> 8) & 0xff) + pct);
+    const b = Math.min(255, (num & 0xff) + pct);
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  }
+
+  /* ── View toggle ── */
+  function setView(btn, mode) {
+    document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const grid = document.getElementById('productGrid');
+    grid.style.gridTemplateColumns = mode === 'list' ? '1fr' : '1fr 1fr';
+  }
+
+  /* ── Bottom nav ── */
+  function setNav(item) {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+  }
+
+  /* ── Toast ── */
+  let toastTimer;
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+</script>
+
+</body>
+</html>
